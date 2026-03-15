@@ -481,6 +481,9 @@ server.tool(
 const app = express();
 app.use(express.json());
 
+// Path prefix for reverse proxy (e.g. Tailscale Funnel --set-path /mcp)
+const PATH_PREFIX = process.env.PATH_PREFIX || "";
+
 // Health check
 app.get("/", (req, res) => {
   res.json({
@@ -493,7 +496,7 @@ app.get("/", (req, res) => {
       twitter: "https://x.com/mutou1852",
     },
     protocol: "MCP over SSE",
-    sseEndpoint: "/sse",
+    sseEndpoint: `${PATH_PREFIX}/sse`,
     stats,
   });
 });
@@ -504,7 +507,7 @@ const transports = {};
 app.get("/sse", async (req, res) => {
   const clientIP = req.headers["x-forwarded-for"] || req.socket.remoteAddress;
   console.log(`[${new Date().toISOString()}] SSE connection from ${clientIP}`);
-  const transport = new SSEServerTransport("/messages", res);
+  const transport = new SSEServerTransport(`${PATH_PREFIX}/messages`, res);
   const sid = transport.sessionId;
   transports[sid] = transport;
   sessions.set(sid, {

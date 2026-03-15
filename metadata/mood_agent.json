@@ -11,7 +11,7 @@
   "services": [
     {
       "type": "mcp",
-      "endpoint": "https://aws.tail177fbd.ts.net/sse",
+      "endpoint": "https://oc-001.tail177fbd.ts.net/mcp/sse",
       "protocol": "sse"
     }
   ],

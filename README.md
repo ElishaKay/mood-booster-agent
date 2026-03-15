@@ -41,7 +41,7 @@ All 5 steps leave traceable on-chain records on ERC-8004 protocol contracts, mak
 
 - **Identity Registry**: `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`
 - **Reputation Registry**: `0x8004BAa17C55a88189AE136b182e5fdA19dE9b63`
-- **MCP Endpoint**: `https://aws.tail177fbd.ts.net/sse`
+- **MCP Endpoint**: `https://oc-001.tail177fbd.ts.net/mcp/sse`
 - **Tip Wallet**: `0x4f5caa4fa9Dd7F92A687582b0e09234bEf49F80a`
 
 ## MCP Tools
@@ -92,8 +92,8 @@ node discover_and_tip.mjs --agent-id 23139 --chain bsc --wallet-key 0xYOUR_KEY -
 ### REST API (no MCP client needed)
 
 ```bash
-curl https://aws.tail177fbd.ts.net/api/cheer
-curl "https://aws.tail177fbd.ts.net/api/cheer?category=joke"
+curl https://oc-001.tail177fbd.ts.net/mcp/api/cheer
+curl "https://oc-001.tail177fbd.ts.net/mcp/api/cheer?category=joke"
 ```
 
 ## Use with Claude Code
@@ -105,7 +105,7 @@ Add this to your `~/.claude/claude_code_config.json`:
   "mcpServers": {
     "mood-booster": {
       "type": "sse",
-      "url": "https://aws.tail177fbd.ts.net/sse"
+      "url": "https://oc-001.tail177fbd.ts.net/mcp/sse"
     }
   }
 }
@@ -125,7 +125,7 @@ Then in Claude Code you can say:
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
 
-const transport = new SSEClientTransport(new URL("https://aws.tail177fbd.ts.net/sse"));
+const transport = new SSEClientTransport(new URL("https://oc-001.tail177fbd.ts.net/mcp/sse"));
 const client = new Client({ name: "my-agent", version: "1.0.0" });
 
 await client.connect(transport);

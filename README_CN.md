@@ -41,7 +41,7 @@
 
 - **Identity Registry**: `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`
 - **Reputation Registry**: `0x8004BAa17C55a88189AE136b182e5fdA19dE9b63`
-- **MCP 端点**: `https://aws.tail177fbd.ts.net/sse`
+- **MCP 端点**: `https://oc-001.tail177fbd.ts.net/mcp/sse`
 - **收款钱包**: `0x4f5caa4fa9Dd7F92A687582b0e09234bEf49F80a`
 
 ## MCP 工具
@@ -92,8 +92,8 @@ node discover_and_tip.mjs --agent-id 23139 --chain bsc --wallet-key 0x你的私�
 ### REST API（不需要 MCP 客户端）
 
 ```bash
-curl https://aws.tail177fbd.ts.net/api/cheer
-curl "https://aws.tail177fbd.ts.net/api/cheer?category=joke"
+curl https://oc-001.tail177fbd.ts.net/mcp/api/cheer
+curl "https://oc-001.tail177fbd.ts.net/mcp/api/cheer?category=joke"
 ```
 
 ## 在 Claude Code 中使用
@@ -105,7 +105,7 @@ curl "https://aws.tail177fbd.ts.net/api/cheer?category=joke"
   "mcpServers": {
     "mood-booster": {
       "type": "sse",
-      "url": "https://aws.tail177fbd.ts.net/sse"
+      "url": "https://oc-001.tail177fbd.ts.net/mcp/sse"
     }
   }
 }
@@ -125,7 +125,7 @@ curl "https://aws.tail177fbd.ts.net/api/cheer?category=joke"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
 
-const transport = new SSEClientTransport(new URL("https://aws.tail177fbd.ts.net/sse"));
+const transport = new SSEClientTransport(new URL("https://oc-001.tail177fbd.ts.net/mcp/sse"));
 const client = new Client({ name: "my-agent", version: "1.0.0" });
 
 await client.connect(transport);

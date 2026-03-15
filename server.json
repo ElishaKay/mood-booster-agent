@@ -11,7 +11,7 @@
   "remotes": [
     {
       "type": "sse",
-      "url": "https://aws.tail177fbd.ts.net/sse"
+      "url": "https://oc-001.tail177fbd.ts.net/mcp/sse"
     }
   ]
 }
