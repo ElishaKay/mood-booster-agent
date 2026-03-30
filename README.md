@@ -96,6 +96,10 @@ curl https://oc-001.tail177fbd.ts.net/mcp/api/cheer
 curl "https://oc-001.tail177fbd.ts.net/mcp/api/cheer?category=joke"
 ```
 
+## Hosted deployment
+
+A hosted deployment is available on [Fronteir AI](https://fronteir.ai/mcp/edge-claw-mood-booster-agent).
+
 ## Use with Claude Code
 
 Add this to your `~/.claude/claude_code_config.json`:
